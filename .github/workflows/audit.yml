@@ -17,7 +17,7 @@ jobs:
       - name: Setup Bun ⚙️
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.5
 
       # bun audit reads bun.lock directly, no install needed.
       # It exits 1 when vulnerabilities are found; the next step reports them instead of failing here.
