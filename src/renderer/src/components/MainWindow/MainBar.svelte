@@ -22,7 +22,6 @@
     ZoomIn,
     ZoomOut,
     RotateCcw,
-    Globe,
     RadioTower,
     Settings,
     Columns2,
