@@ -3589,8 +3589,9 @@ function registerShortcutsForFocusedWindow(): void {
 
     ipcMain.handle('fetch.flyff_news', async () => {
       try {
-        const data = await fetch('https://universe.flyff.com/news')
-        return data?.text() ?? ''
+        const data = await fetch('https://universe.flyff.com/news', { signal: AbortSignal.timeout(10000) })
+        if (!data.ok) return ''
+        return await data.text()
       } catch (e) {
         return ''
       }
