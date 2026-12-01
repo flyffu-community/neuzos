@@ -404,11 +404,6 @@
     }
   }
 
-  function getActiveProfile(): NeuzKeyBindProfile | null {
-    ensureDefaultProfile();
-    return neuzosConfig.keyBindProfiles.find(p => p.id === neuzosConfig.activeKeyBindProfileId) ?? null;
-  }
-
   async function setActiveProfile(profileId: string) {
     if (neuzosConfig.activeKeyBindProfileId === profileId) return;
     const result = await electronApi.invoke("keybinds.swap_profile", profileId);

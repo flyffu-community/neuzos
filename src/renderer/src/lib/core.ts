@@ -1,5 +1,5 @@
 import type {IpcRenderer} from "@electron-toolkit/preload";
-import type {ConfigApplyImportArgsV2, ConfigExportPayloadV2, ConfigImportResult, ConfigImportPayload, ExportCategory, NeuzConfigPatch, NeuzKeybind, UIActionDescriptor} from "$lib/types";
+import type {ConfigApplyImportArgsV2, ConfigExportPayloadV2, ConfigImportResult, ConfigImportPayload, ExportCategory, NeuzConfigPatch, NeuzKeybind} from "$lib/types";
 import type {LocalStorageBackupPayload, LocalStorageImportResult} from "$lib/localStorageBackup";
 import type {ViewerWindowConfig, ViewerWindowType} from "./types";
 
@@ -86,9 +86,6 @@ export const neuzosBridge = {
     },
     switch: (layoutId: string) => {
       electronApi?.send("tabs.switch", layoutId);
-    },
-    closeAll: () => {
-      electronApi?.send("tabs.close_all");
     }
   },
   keybinds: {
@@ -116,9 +113,6 @@ export const neuzosBridge = {
     },
     clearCache: (sessionId: string) => {
       electronApi?.send("session.clear_cache", sessionId);
-    },
-    clearStorage: (sessionId: string) => {
-      electronApi?.send("session.clear_storage", sessionId);
     },
     getRunningIds: (): Promise<string[]> => {
       return electronApi?.invoke("session.get_running_ids") ?? Promise.resolve([]);
@@ -179,11 +173,6 @@ export const neuzosBridge = {
     },
     toggleShortcuts: (enabled: boolean) => {
       electronApi?.send("session_window.toggle_shortcuts", enabled);
-    }
-  },
-  uiActions: {
-    getRegistry: (): Promise<UIActionDescriptor[]> => {
-      return electronApi?.invoke("config.get_available_ui_actions") ?? Promise.resolve([]);
     }
   },
   viewerWindow: {

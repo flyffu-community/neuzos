@@ -48,16 +48,6 @@
   });
   let appVersion = $state("");
 
-  let olderToggleStates: {
-    updates: boolean
-    events: boolean
-    shop: boolean
-  } = $state({
-    updates: false,
-    events: false,
-    shop: false
-  });
-
   const parseFlyffDomLatest = (newsElement: Element) => {
     const newsElements = newsElement?.querySelectorAll("div > div > a");
     const data: FlyffNewsItem[] = [];
