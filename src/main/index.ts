@@ -7,6 +7,7 @@ import icon from "../../resources/icon.png?asset";
 import * as fs from "node:fs";
 import {rimraf} from "rimraf";
 import {buildRegistry, checkRegistry, loadRegistry, type ProgressEvent} from "./flyff-registry";
+import {readConfigFile, writeConfigFile} from "./configFile";
 import {lockWebviewPreferences} from "./webviewGuard";
 
 type UIActionDescriptor = {
@@ -583,7 +584,7 @@ function saveConfig(conf: any): void {
   console.log("Saving config...");
   const configPath = path.join(configDirectoryPath, "/config.json");
   console.log("Saving config to:", configPath);
-  fs.writeFileSync(configPath, JSON.stringify(cleanConfigForSave(conf), null, 2));
+  writeConfigFile(configPath, cleanConfigForSave(conf));
 }
 
 function cleanConfigForSave(conf: any): any {
@@ -781,8 +782,8 @@ function loadConfig(reload: boolean = false): Promise<any> {
       console.log("Loading config...");
       const configPath = path.join(configDirectoryPath, "/config.json");
       console.log("Loading config from:", configPath);
-      // Check if file exists first
-      if (!fs.existsSync(configPath)) {
+      const loadedConfig = readConfigFile(configPath);
+      if (!loadedConfig) {
         console.log("File does not exist, creating default config.json...");
         // Create default config.json
         saveConfig(defaultNeuzosConfig);
@@ -792,8 +793,7 @@ function loadConfig(reload: boolean = false): Promise<any> {
         // File exists, read it
         console.log("File exists, reading...");
         try {
-          const conf = fs.readFileSync(configPath, "utf8");
-          neuzosConfig = JSON.parse(conf);
+          neuzosConfig = loadedConfig;
           console.log("Merging possible missing fields from default config");
 
           // Deep merge for window config to ensure all window types (main, settings, session) exist
@@ -3557,8 +3557,9 @@ function registerShortcutsForFocusedWindow(): void {
 
     ipcMain.handle('fetch.flyff_news', async () => {
       try {
-        const data = await fetch('https://universe.flyff.com/news')
-        return data?.text() ?? ''
+        const data = await fetch('https://universe.flyff.com/news', { signal: AbortSignal.timeout(10000) })
+        if (!data.ok) return ''
+        return await data.text()
       } catch (e) {
         return ''
       }
