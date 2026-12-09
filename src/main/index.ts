@@ -7,6 +7,7 @@ import icon from "../../resources/icon.png?asset";
 import * as fs from "node:fs";
 import {rimraf} from "rimraf";
 import {buildRegistry, checkRegistry, loadRegistry, type ProgressEvent} from "./flyff-registry";
+import {lockWebviewPreferences} from "./webviewGuard";
 
 type UIActionDescriptor = {
   id: string;
@@ -2115,6 +2116,10 @@ function registerShortcutsForFocusedWindow(): void {
     // Some keyboard keys cannot be handled reliably via globalShortcut.
     // Intercept them through before-input-event.
     app.on("web-contents-created", (_e, wc) => {
+      wc.on("will-attach-webview", (_event, webPreferences) => {
+        lockWebviewPreferences(webPreferences, path.join(__dirname, "../preload/webview.js"));
+      });
+
       wc.on("before-input-event", (event, input) => {
         if (input.type !== "keyDown" || (input as any).isAutoRepeat) return;
         const key = normalizeWebviewInputKey(input);
