@@ -212,7 +212,7 @@ function hasPathLikeValue(value: unknown): value is string {
   return typeof value === 'string' && pathPattern.test(value);
 }
 
-function sanitizeNode<T>(value: T, parentKey?: string): { value: T | undefined; sanitized: boolean } {
+function sanitizeNode<T>(value: T): { value: T | undefined; sanitized: boolean } {
   if (value === undefined || value === null) {
     return {value, sanitized: false};
   }
@@ -249,7 +249,7 @@ function sanitizeNode<T>(value: T, parentKey?: string): { value: T | undefined; 
         sanitized = true;
         continue;
       }
-      const result = sanitizeNode(entry, key);
+      const result = sanitizeNode(entry);
       sanitized = sanitized || result.sanitized;
       if (result.value !== undefined) {
         nextObject[key] = result.value;

@@ -200,7 +200,7 @@
 
   // Get actions organized by rows
   const organizedActions = $derived.by<OrganizedActionPadRow[]>(() => {
-    const organized = rows.map(row => ({
+    const organized: OrganizedActionPadRow[] = rows.map(row => ({
       ...row,
       name: row.id === HIDDEN_ROW_ID ? HIDDEN_ROW_NAME : row.name,
       actions: row.actionIds

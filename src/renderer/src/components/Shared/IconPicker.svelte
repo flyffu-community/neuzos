@@ -66,7 +66,7 @@
     ['mentalist', 'Mentalist Skills']
   ] as const;
 
-  const skillGroupLabels = new Map(skillGroups);
+  const skillGroupLabels = new Map<string, string>(skillGroups);
 
   const groupOrder = [
     ...skillGroups.map(([, heading]) => heading),

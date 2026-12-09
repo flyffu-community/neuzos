@@ -139,7 +139,6 @@ const LEGACY_ACTION_PAD_WINDOW_PREFIX = `floating-window-${LEGACY_ACTION_PAD_PER
 const getLegacyFloatingSessionPersistId = (sessionId: string) => `widget.builtin.floating_session.session-${sessionId}`;
 const getLegacyFloatingWindowKey = (persistId: string) => `floating-window-${persistId}`;
 const getLegacyActionPadTransparencyKey = (sessionId: string) => `${getLegacyActionPadPersistId(sessionId)}-background-transparency`;
-const getLegacyTodoKey = (characterId: string | null) => characterId ? `${LEGACY_TODO_KEY}:${characterId}` : LEGACY_TODO_KEY;
 
 const canUseLocalStorage = () => typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
 
@@ -905,7 +904,7 @@ export const readNotepadState = <T extends Record<string, unknown>>(): T | null 
   return {
     files: storage.files,
     tabLayoutMode: storage.settings?.tabLayoutMode
-  } as T;
+  } as unknown as T;
 };
 
 export const writeNotepadState = (state: {files?: unknown[]; tabLayoutMode?: 'horizontal' | 'vertical'}) => {

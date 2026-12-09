@@ -1155,7 +1155,7 @@
                 </div>
                 {#if isMultiSession && isCustomizationEditing && (layout.rows?.length ?? 0) > 1}
                   <div class="flex {layout.columnFirst ? 'flex-row' : 'flex-col'} gap-0">
-                    {#each (layout.rows?.length ? layout.rows : [{ sessionIds: [] }]) as row, ridx (ridx)}
+                    {#each (layout.rows?.length ? layout.rows : [{ sessionIds: [] }]) as _row, ridx (ridx)}
                       <div class="flex items-center justify-center p-1.5 {layout.columnFirst ? 'min-w-[160px]' : 'min-h-10'}">
                         {#if ridx > 0}
                           <Button class="text-xs" variant="outline" size="xs" onclick={() => {

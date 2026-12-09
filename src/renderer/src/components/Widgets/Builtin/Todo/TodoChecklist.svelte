@@ -192,7 +192,7 @@
     }
   }
 
-  async function startRenamingSubtask(listId: string, todoId: string, subtaskId: string, text: string) {
+  async function startRenamingSubtask(listId: string, _todoId: string, subtaskId: string, text: string) {
     todoCtx.setActiveList(listId);
     editingSubtaskId = subtaskId;
     editingSubtaskText = text;

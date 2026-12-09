@@ -66,10 +66,10 @@
   type EditorMode = 'wysiwyg' | 'raw' | 'preview';
   type TabLayoutMode = 'horizontal' | 'vertical';
 
-  interface PersistedNotepadState {
+  type PersistedNotepadState = {
     files?: NotepadFile[];
     tabLayoutMode?: TabLayoutMode;
-  }
+  };
 
   type MarkdownBlock =
     | { type: 'heading'; level: number; text: string }
