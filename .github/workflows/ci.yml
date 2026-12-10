@@ -37,3 +37,26 @@ jobs:
 
       - name: Build
         run: bunx electron-vite build
+
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@v7
+
+      - name: Setup Bun ⚙️
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies with Bun
+        run: bun install --frozen-lockfile
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+
+      - name: Test
+        run: bun run test
+
+      - name: Build
+        run: bunx electron-vite build
