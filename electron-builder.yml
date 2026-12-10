@@ -24,6 +24,7 @@ mac:
   target: "zip"
   category: Games
 linux:
+  icon: "resources/icon.png"
   target:
     - AppImage
   category: Games
@@ -31,3 +32,5 @@ linux:
 appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
+toolsets:
+  appimage: 1.0.3
