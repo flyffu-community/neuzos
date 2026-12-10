@@ -1,5 +1,6 @@
 {
 	"$schema": "https://shadcn-svelte.com/schema.json",
+	"style": "vega",
 	"tailwind": {
 		"css": "src/renderer/src/app.css",
 		"baseColor": "neutral"
