@@ -145,10 +145,6 @@
     await neuzosBridge.sessions.setSyncReceiver(isActiveReceiver ? null : sessionData.sessionId);
   };
 
-  const isActiveReceiver = $derived(
-    Boolean(sessionData && neuzosConfig?.syncReceiverSessionId === sessionData.sessionId)
-  );
-
   function closeWindow() {
     electronApi.send("session_window.close");
   }
@@ -460,7 +456,7 @@
   $effect(() => {
     const webviewElement = getWebview()
     const zoom = getSessionZoom()
-    if (!webviewElement) return
+    if (!webviewElement) return undefined
 
     const onIpcMessage = (event: Event) => {
       if ((event as any).channel === 'sessionhover') {
@@ -509,6 +505,9 @@ window.open = function(...args) {
   }
 
   let neuzosConfig: NeuzConfig | null = $state(null);
+  const isActiveReceiver = $derived(
+    Boolean(sessionData && neuzosConfig?.syncReceiverSessionId === sessionData.sessionId)
+  );
   let userAgent: string | undefined = $state(undefined);
 
   const onStopSession = async (_: any, stopSessionId: string) => {

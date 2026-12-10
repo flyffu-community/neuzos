@@ -113,6 +113,12 @@
           height: 768,
           zoom: 1.0,
           maximized: true
+        },
+        launcher: {
+          width: 600,
+          height: 400,
+          x: null,
+          y: null
         }
       },
       sessions: [],
@@ -603,7 +609,7 @@
     }
     // Imperatively push new zoom levels to all running webviews.
     // The reactive $effect in NeuzClient is unreliable for cross-component deep mutations.
-    Object.entries(mainWindowState.sessionsLayoutsRef).forEach(([sessionId, sessionRef]: [string, any]) => {
+    Object.keys(mainWindowState.sessionsLayoutsRef).forEach((sessionId) => {
       const zoom = mainWindowState.config.sessions?.find((session) => session.id === sessionId)?.zoom ?? 1.0
       applySessionZoomPreview(sessionId, zoom)
     })

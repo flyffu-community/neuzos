@@ -124,7 +124,7 @@
     }
 
     let hasUngroupedMarker = false
-    return groups.flatMap((group: any) => {
+    return groups.flatMap((group: any): NeuzSessionGroup[] => {
       if (!group || typeof group !== 'object') {
         return []
       }

@@ -171,7 +171,8 @@
     const sizeChanged = windowConfig.width !== bounds.width || windowConfig.height !== bounds.height;
     if (type !== 'launcher') return sizeChanged;
 
-    return sizeChanged || windowConfig.x !== bounds.x || windowConfig.y !== bounds.y;
+    const launcherConfig = neuzosConfig.window.launcher;
+    return sizeChanged || launcherConfig.x !== bounds.x || launcherConfig.y !== bounds.y;
   }
 
   // Handle opening app data folder

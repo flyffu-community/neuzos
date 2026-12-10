@@ -93,18 +93,21 @@ function loadPersistedState(): PersistedState {
       // Migrate old format: if no characters but old level/hiddenQuests exist, create one
       if (characters.length === 0 && (parsed.level != null || Array.isArray(parsed.hiddenQuests))) {
         const migrated = createDefaultCharacter('Character 1');
-        migrated.level = parsed.level ?? null;
+        migrated.level = typeof parsed.level === 'number' ? parsed.level : null;
         migrated.hiddenQuests = Array.isArray(parsed.hiddenQuests) ? parsed.hiddenQuests : [];
         characters.push(migrated);
       }
 
       return {
         characters,
-        activeCharacterId: parsed.activeCharacterId ?? characters[0]?.id ?? null,
+        activeCharacterId: typeof parsed.activeCharacterId === 'string' ? parsed.activeCharacterId : characters[0]?.id ?? null,
         sidebarSide: normalizeSidebarSide(parsed.sidebarSide),
-        recommendationFilters: { ...defaultRecommendationFilters(), ...(parsed.recommendationFilters ?? {}) },
-        levelAppropriateOnly: parsed.levelAppropriateOnly ?? false,
-        fwcFilterEnabled: parsed.fwcFilterEnabled ?? false,
+        recommendationFilters: {
+          ...defaultRecommendationFilters(),
+          ...(typeof parsed.recommendationFilters === 'object' ? parsed.recommendationFilters : {}),
+        },
+        levelAppropriateOnly: parsed.levelAppropriateOnly === true,
+        fwcFilterEnabled: parsed.fwcFilterEnabled === true,
       };
     }
   } catch (e) {

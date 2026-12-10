@@ -432,7 +432,7 @@
     neuzosBridge.config.notifyPatch({sessions: mainWindowState.config.sessions})
   }
 
-  const setSessionMuted = (layoutId: string, sessionId: string, muted: boolean, save: boolean = true) => {
+  const setSessionMuted = (_layoutId: string, sessionId: string, muted: boolean, save: boolean = true) => {
     setPersistedSessionMuted(sessionId, muted)
     Object.values(mainWindowState.sessionsLayoutsRef[sessionId]?.layouts ?? {}).forEach((client: any) => {
       client?.setAudioMuted?.(muted)
