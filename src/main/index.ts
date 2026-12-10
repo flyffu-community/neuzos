@@ -2538,11 +2538,6 @@ function registerShortcutsForFocusedWindow(): void {
       win?.webContents.send("event.layout_switch", layoutId);
     });
 
-    ipcMain.on("tabs.close_all", (event) => {
-      const win = BrowserWindow.fromWebContents(event.sender);
-      win?.webContents.send("event.layout_close_all");
-    });
-
     ipcMain.on("tabs.close", (event, layoutId: string) => {
       const win = BrowserWindow.fromWebContents(event.sender);
       win?.webContents.send("event.layout_close", layoutId);
@@ -2588,38 +2583,6 @@ function registerShortcutsForFocusedWindow(): void {
       const win = BrowserWindow.fromWebContents(event.sender);
       win?.webContents.send("event.stop_session", sessionId);
       win?.webContents.send("event.start_session", sessionId, layoutId);
-    });
-
-    ipcMain.on("session.clear_storage", async function (event, sessionId: string) {
-      if (typeof sessionId !== 'string' || !/^[a-zA-Z0-9_\-]+$/.test(sessionId)) {
-        return;
-      }
-      if (deletingSessionIds.has(sessionId)) {
-        return;
-      }
-      const { paths: partitionPaths } = getSessionPartitionPaths(sessionId);
-      if (partitionPaths.length === 0) {
-        return;
-      }
-      const win = BrowserWindow.fromWebContents(event.sender);
-      win?.webContents.send("event.stop_session", sessionId);
-
-      try {
-        const sess = session.fromPartition("persist:" + sessionId);
-        await sess.clearStorageData();
-      } catch (err) {
-        console.warn("Failed to clear session storage:", err);
-      }
-
-      for (const partitionPath of partitionPaths) {
-        try {
-          rimraf.sync(partitionPath, {
-            maxRetries: 2
-          });
-        } catch (err) {
-          console.warn("Failed to delete partition folder:", partitionPath, err);
-        }
-      }
     });
 
     ipcMain.handle("session.delete", async function (_event, sessionId: string): Promise<{ success: boolean; error?: string; deferred?: boolean; pendingPartitionDeletes?: string[] }> {

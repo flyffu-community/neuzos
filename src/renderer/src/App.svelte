@@ -279,17 +279,6 @@
     }
   }
 
-  listen('event.layout_close_all', (_) => {
-    mainWindowState.tabs.previousLayoutId = null
-    mainWindowState.tabs.activeLayoutId = 'home'
-    mainWindowState.tabs.activeLayoutSession = null
-    mainWindowState.tabs.layoutsIds.forEach(layoutId => {
-      closeLayout(layoutId)
-    })
-
-  })
-
-
   listen('event.layout_close', (_, layoutId: string) => {
     console.log("layout_close", layoutId)
     closeLayout(layoutId, true)

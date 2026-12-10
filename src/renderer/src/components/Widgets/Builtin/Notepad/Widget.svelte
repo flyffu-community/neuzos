@@ -80,16 +80,6 @@
     | { type: 'code'; language: string; content: string }
     | { type: 'paragraph'; text: string };
 
-  type InlineToken =
-    | { type: 'text'; value: string }
-    | { type: 'bolditalic'; value: string }
-    | { type: 'bold'; value: string }
-    | { type: 'italic'; value: string }
-    | { type: 'strikethrough'; value: string }
-    | { type: 'underline'; value: string }
-    | { type: 'code'; value: string }
-    | { type: 'link'; value: string; href: string };
-
   interface TextTransformResult {
     content: string;
     start?: number;
@@ -457,111 +447,6 @@
     }
 
     return blocks;
-  }
-
-  function parseInlineTokens(text: string): InlineToken[] {
-    const tokens: InlineToken[] = [];
-    let index = 0;
-
-    function pushText(value: string) {
-      if (!value) return;
-      const previous = tokens[tokens.length - 1];
-      if (previous?.type === 'text') {
-        previous.value += value;
-      } else {
-        tokens.push({ type: 'text', value });
-      }
-    }
-
-    while (index < text.length) {
-      if (text[index] === '\\' && index + 1 < text.length) {
-        pushText(text[index + 1]);
-        index += 2;
-        continue;
-      }
-
-      if (text.startsWith('```', index)) {
-        // Triple backticks are block-level markdown; keep them as text in inline parser.
-        pushText('```');
-        index += 3;
-        continue;
-      }
-
-      if (text[index] === '[') {
-        const closeLabel = text.indexOf(']', index + 1);
-        if (closeLabel > index + 1 && text[closeLabel + 1] === '(') {
-          const closeUrl = text.indexOf(')', closeLabel + 2);
-          if (closeUrl > closeLabel + 2) {
-            const value = text.slice(index + 1, closeLabel);
-            const href = text.slice(closeLabel + 2, closeUrl).trim();
-            if (value && href) {
-              tokens.push({ type: 'link', value, href });
-              index = closeUrl + 1;
-              continue;
-            }
-          }
-        }
-      }
-
-      if (text[index] === '`') {
-        const end = text.indexOf('`', index + 1);
-        if (end > index + 1) {
-          tokens.push({ type: 'code', value: text.slice(index + 1, end) });
-          index = end + 1;
-          continue;
-        }
-      }
-
-      if (text.startsWith('***', index)) {
-        const end = text.indexOf('***', index + 3);
-        if (end > index + 3) {
-          tokens.push({ type: 'bolditalic', value: text.slice(index + 3, end) });
-          index = end + 3;
-          continue;
-        }
-      }
-
-      if (text.startsWith('**', index)) {
-        const end = text.indexOf('**', index + 2);
-        if (end > index + 2) {
-          tokens.push({ type: 'bold', value: text.slice(index + 2, end) });
-          index = end + 2;
-          continue;
-        }
-      }
-
-      if (text.startsWith('__', index)) {
-        const end = text.indexOf('__', index + 2);
-        if (end > index + 2) {
-          tokens.push({ type: 'underline', value: text.slice(index + 2, end) });
-          index = end + 2;
-          continue;
-        }
-      }
-
-      if (text[index] === '*') {
-        const end = text.indexOf('*', index + 1);
-        if (end > index + 1) {
-          tokens.push({ type: 'italic', value: text.slice(index + 1, end) });
-          index = end + 1;
-          continue;
-        }
-      }
-
-      if (text.startsWith('~~', index)) {
-        const end = text.indexOf('~~', index + 2);
-        if (end > index + 2) {
-          tokens.push({ type: 'strikethrough', value: text.slice(index + 2, end) });
-          index = end + 2;
-          continue;
-        }
-      }
-
-      pushText(text[index]);
-      index += 1;
-    }
-
-    return tokens.length > 0 ? tokens : [{ type: 'text', value: text }];
   }
 
   function escapeHtml(text: string): string {

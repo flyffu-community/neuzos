@@ -27,7 +27,6 @@
   } from "@lucide/svelte";
 
   import {Input} from "$lib/components/ui/input";
-  import * as Tooltip from "$lib/components/ui/tooltip";
   import * as Command from "$lib/components/ui/command";
   import * as Popover from "$lib/components/ui/popover";
   import {Separator} from "$lib/components/ui/separator";
