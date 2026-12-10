@@ -144,34 +144,47 @@ git clone https://github.com/flyffu-community/neuzos.git
 
 ### Install Dependencies
 
+Needs [Bun](https://bun.sh), the CI uses Bun 1.4.5.
+
 ```bash
 bun install
-bun postinstall
 ```
 
 ### Build
 
 ```bash
 # Windows
-bun build:win
+bun run build:win
 
 # macOS
-bun build:mac
+bun run build:mac
 
 # Linux
-bun build:linux
+bun run build:linux
 ```
+
+The Builds end up in `dist/`. On Linux that's an AppImage: make it executable (`chmod +x`) and start it, it doesn't need libfuse2, so it also runs on SteamOS.
 
 ## Dev Notes
 
-The Base of the Project was generate with [electron-vite](https://electron-vite.org/) using the Svelte Template
-
-Some TypeScript Warnings may appear during Development. These are currently non-critical and can be ignored.
+The Base of the Project was generated with [electron-vite](https://electron-vite.org/) using the Svelte Template
 
 ```bash
 # Run Dev Mode
 bun dev
 ```
+
+### Checks
+
+The same Checks run on every Pull Request:
+
+```bash
+bun run lint
+bun run typecheck
+bun run test
+```
+
+Want to help? Have a look at [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 NeuzOS was Originally created by [thatmounaim](https://github.com/thatmounaim)
