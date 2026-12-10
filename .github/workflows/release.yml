@@ -25,10 +25,18 @@ jobs:
           bun-version: 1.4.5
 
       - name: Install dependencies with Bun
-        run: bun install
+        run: bun install --frozen-lockfile
+
+      - if: matrix.os == 'ubuntu-24.04'
+        name: Lint
+        run: bun run lint
 
       - name: Typecheck
         run: bun run typecheck
+
+      - if: matrix.os == 'ubuntu-24.04'
+        name: Test
+        run: bun run test
 
       - name: Build
         run: bun run postinstall
