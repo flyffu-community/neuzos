@@ -130,6 +130,8 @@
 
   $effect(() => {
     if (!didInitPinPersistence) return;
+    // An empty list can also mean that the config failed to load, so keep the saved pins.
+    if (!mainWindowState.config.sessionActions?.length) return;
 
     const currentPinnedSessionIds = [
       ...new Set(
