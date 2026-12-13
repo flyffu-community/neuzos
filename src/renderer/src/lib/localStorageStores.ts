@@ -727,8 +727,9 @@ export const migrateActionPadStorage = (sessionId: string) => {
   }
 
   if (!hasConsolidatedStorage && !storage.settings?.backgroundTransparency) {
-    const transparency = Number(window.localStorage.getItem(getLegacyActionPadTransparencyKey(sessionId)));
-    if (Number.isFinite(transparency)) {
+    const legacyTransparency = window.localStorage.getItem(getLegacyActionPadTransparencyKey(sessionId));
+    const transparency = Number(legacyTransparency);
+    if (legacyTransparency !== null && Number.isFinite(transparency)) {
       storage.settings = {...storage.settings, backgroundTransparency: Math.max(0, Math.min(100, Math.round(transparency)))};
     }
   }
@@ -741,7 +742,8 @@ export const migrateActionPadStorage = (sessionId: string) => {
 };
 
 export const cleanupActionPadStorage = (sessionActions: ActionPadSessionActionsSnapshot[]) => {
-  if (!canUseLocalStorage()) return;
+  // An empty list can also mean that the config failed to load, so keep the data.
+  if (!canUseLocalStorage() || sessionActions.length === 0) return;
 
   const actionIdsBySession = new Map(
     sessionActions
@@ -1037,6 +1039,8 @@ export const cleanupActionPinsStorage = (sessionActions: ActionPadSessionActions
   if (!canUseLocalStorage()) return;
 
   migrateActionPinsStorage();
+  // An empty list can also mean that the config failed to load, so keep the pins.
+  if (sessionActions.length === 0) return;
 
   const validSessionIds = new Set(
     sessionActions
